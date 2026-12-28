@@ -9,3 +9,9 @@ hugo_stats.json
 node_modules/
 go.sum
 .hugo_build.lock
+
+# Master BibTeX file (contains local paths and unpublished work)
+content/publications/publications_renkl.bib
+
+# Claude Code instructions (local only)
+CLAUDE.md

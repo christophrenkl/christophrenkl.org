@@ -14,7 +14,7 @@ sections:
       # Show a call-to-action button under your biography? (optional)
       button:
         text: Download CV
-        url: uploads/cv_renkl-2026-01-18.pdf
+        url: uploads/cv_renkl-2026-10-01.pdf
       headings:
         about: ''
         education: ''
