@@ -3,12 +3,14 @@ title: "Geomorphology, processes and geohazards of giant submarine landslides an
 authors:
 - Krastel, S.
 - Braeunig, A.
+- Feldens, P.
 - Georgiopoulou, A.
 - Jaehmlich, H. 
 - Lange, M. 
 - Lindhorst, K. 
 - Llopart, J. 
 - Mader, S. 
+- Mehringer, L.
 - Merl, M. 
 - Muecke, I. 
 - christoph
