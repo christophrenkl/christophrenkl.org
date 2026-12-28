@@ -1,0 +1,29 @@
+{{/* Google Scholar (Highwire Press) citation tags for publication pages.
+     Guidelines: https://scholar.google.com/intl/en/scholar/inclusion.html */}}
+{{- if and .IsPage (eq .Type "publications") -}}
+  {{- $type := index (.Params.publication_types | default (slice "article-journal")) 0 -}}
+  {{- $pub := .Params.publication | default dict -}}
+  <meta name="citation_title" content="{{ .Title }}" />
+  {{ range partial "functions/get_citation_authors.html" . }}
+    <meta name="citation_author" content="{{ . }}" />
+  {{ end }}
+  {{ if eq $type "article-journal" }}
+    <meta name="citation_publication_date" content="{{ .Date.Format "2006/01/02" }}" />
+    {{ with $pub.name }}<meta name="citation_journal_title" content="{{ . }}" />{{ end }}
+    {{ with $pub.volume }}<meta name="citation_volume" content="{{ . }}" />{{ end }}
+    {{ with $pub.issue }}<meta name="citation_issue" content="{{ . }}" />{{ end }}
+    {{/* First token only, so notes after the page range are ignored */}}
+    {{ with $pub.pages }}
+      {{ $range := split (strings.TrimSuffix "." (index (split (printf "%v" .) " ") 0)) "--" }}
+      <meta name="citation_firstpage" content="{{ index $range 0 }}" />
+      {{ if gt (len $range) 1 }}<meta name="citation_lastpage" content="{{ index $range 1 }}" />{{ end }}
+    {{ end }}
+  {{ else }}
+    {{/* Reports and theses: only the year is known reliably */}}
+    <meta name="citation_publication_date" content="{{ .Date.Format "2006" }}" />
+  {{ end }}
+  {{ with .Params.hugoblox }}{{ with .ids }}{{ with .doi }}<meta name="citation_doi" content="{{ . }}" />{{ end }}{{ end }}{{ end }}
+  {{ with .Resources.GetMatch (printf "%s.pdf" .File.ContentBaseName) }}
+    <meta name="citation_pdf_url" content="{{ .Permalink }}" />
+  {{ end }}
+{{- end -}}

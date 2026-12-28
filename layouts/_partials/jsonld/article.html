@@ -1,0 +1,32 @@
+{{/* Structured data for publications. Overrides the HugoBlox partial, which lists only the
+     site owner as author. Input: dict with "page" and "summary". */}}
+{{- $page := .page -}}
+{{- $type := index ($page.Params.publication_types | default (slice "article-journal")) 0 -}}
+{{- $schema := index (dict "article-journal" "ScholarlyArticle" "paper-conference" "ScholarlyArticle" "report" "Report" "thesis" "Thesis") $type | default "Article" -}}
+{{- $authors := slice -}}
+{{- range partial "functions/get_citation_authors.html" $page -}}
+  {{- $parts := split . ", " -}}
+  {{- $name := . -}}
+  {{- if eq (len $parts) 2 -}}{{- $name = printf "%s %s" (index $parts 1) (index $parts 0) -}}{{- end -}}
+  {{- $authors = $authors | append (dict "@type" "Person" "name" $name) -}}
+{{- end -}}
+{{- $data := dict
+  "@context" "https://schema.org"
+  "@type" $schema
+  "mainEntityOfPage" (dict "@type" "WebPage" "@id" $page.Permalink)
+  "headline" $page.Title
+  "datePublished" ($page.Date.Format "2006-01-02")
+  "author" $authors
+-}}
+{{- with .summary -}}{{- $data = merge $data (dict "description" (. | plainify)) -}}{{- end -}}
+{{- if eq $type "article-journal" -}}
+  {{- with $page.Params.publication -}}{{- with .name -}}
+    {{- $data = merge $data (dict "isPartOf" (dict "@type" "Periodical" "name" .)) -}}
+  {{- end -}}{{- end -}}
+{{- else -}}
+  {{- $data = merge $data (dict "datePublished" ($page.Date.Format "2006")) -}}
+{{- end -}}
+{{- with $page.Params.hugoblox -}}{{- with .ids -}}{{- with .doi -}}
+  {{- $data = merge $data (dict "sameAs" (printf "https://doi.org/%s" .)) -}}
+{{- end -}}{{- end -}}{{- end -}}
+<script type="application/ld+json">{{ $data | jsonify | safeJS }}</script>
