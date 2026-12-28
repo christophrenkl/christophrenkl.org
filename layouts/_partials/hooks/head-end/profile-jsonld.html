@@ -1,0 +1,44 @@
+{{/* ProfilePage structured data for the homepage, built from data/authors.
+     Docs: https://developers.google.com/search/docs/appearance/structured-data/profile-page */}}
+{{- if .IsHome -}}
+  {{- range $slug, $a := hugo.Data.authors -}}
+    {{- if $a.is_owner -}}
+      {{- $person := dict
+        "@type" "Person"
+        "@id" (printf "%s#person" site.BaseURL)
+        "name" $a.name.display
+        "givenName" $a.name.given
+        "familyName" $a.name.family
+        "url" site.BaseURL
+        "description" site.Params.hugoblox.identity.description
+      -}}
+      {{- $sameAs := slice -}}
+      {{- range $a.links -}}
+        {{- if hasPrefix .url "http" -}}{{- $sameAs = $sameAs | append .url -}}{{- end -}}
+      {{- end -}}
+      {{- with $sameAs -}}{{- $person = merge $person (dict "sameAs" .) -}}{{- end -}}
+      {{- $orgs := slice -}}
+      {{- range $a.affiliations -}}
+        {{- $orgs = $orgs | append (dict "@type" "Organization" "name" (replace .name " | " ", ") "url" .url) -}}
+      {{- end -}}
+      {{- with $orgs -}}{{- $person = merge $person (dict "affiliation" .) -}}{{- end -}}
+      {{/* Current position: first entry without an end date */}}
+      {{- range $a.experience -}}
+        {{- if not .end -}}{{- $person = merge $person (dict "jobTitle" .role) -}}{{- break -}}{{- end -}}
+      {{- end -}}
+      {{- $topics := slice -}}
+      {{- range $a.interests -}}{{- $topics = $topics | append (replace . "--" "–") -}}{{- end -}}
+      {{- with $topics -}}{{- $person = merge $person (dict "knowsAbout" .) -}}{{- end -}}
+      {{- with resources.GetMatch (printf "media/authors/%s.*" $slug) -}}
+        {{- $person = merge $person (dict "image" (.Fill "640x640 Center").Permalink) -}}
+      {{- end -}}
+      {{- $profile := dict
+        "@context" "https://schema.org"
+        "@type" "ProfilePage"
+        "url" site.BaseURL
+        "mainEntity" $person
+      -}}
+      <script type="application/ld+json">{{ $profile | jsonify | safeJS }}</script>
+    {{- end -}}
+  {{- end -}}
+{{- end -}}

@@ -2,7 +2,7 @@
 title: "DalROMS-NWA12 v1.0, a coupled circulation–ice–biogeochemistry modelling system for the northwest Atlantic Ocean: development and validation"
 authors:
 - Ohashi, K.
-- Laurent A.
+- Laurent, A.
 - christoph
 - Sheng, J.
 - Fennel, K.

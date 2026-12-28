@@ -1,5 +1,6 @@
 ---
 title: 'Research'
+summary: 'How the atmosphere, ocean, and sea ice interact: research on marine heatwaves, subseasonal-to-seasonal prediction, offshore wind farms, and regional ocean modeling.'
 date:
 type: landing
 

@@ -1,0 +1,11 @@
+{{/* Return a publication's authors as a slice of "Family, Given" strings.
+     Profile slugs (e.g. `christoph`) are resolved to the full name in data/authors. */}}
+{{- $names := slice -}}
+{{- range .Params.authors -}}
+  {{- $name := strings.TrimSpace . -}}
+  {{- with index hugo.Data.authors $name -}}
+    {{- $name = printf "%s, %s" .name.family .name.given -}}
+  {{- end -}}
+  {{- $names = $names | append $name -}}
+{{- end -}}
+{{- return $names -}}
