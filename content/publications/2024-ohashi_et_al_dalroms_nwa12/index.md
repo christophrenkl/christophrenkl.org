@@ -30,8 +30,8 @@ tags:
 # - Source Themes
 featured: false
 
-# hugoblox:
-#   ids:
-#     arxiv: 1512.04133v1
+hugoblox:
+  ids:
+    doi: "10.5194/gmd-17-8697-2024"
 
 ---

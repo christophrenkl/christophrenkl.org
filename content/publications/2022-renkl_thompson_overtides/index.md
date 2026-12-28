@@ -26,8 +26,8 @@ tags:
 # - Source Themes
 featured: false
 
-# hugoblox:
-#   ids:
-#     arxiv: 1512.04133v1
+hugoblox:
+  ids:
+    doi: "10.1029/2021JC018095"
 
 ---

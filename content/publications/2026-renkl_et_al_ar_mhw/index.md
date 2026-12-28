@@ -27,8 +27,8 @@ tags:
 # - Source Themes
 featured: false
 
-# hugoblox:
-#   ids:
-#     arxiv: 1512.04133v1
+hugoblox:
+  ids:
+    doi: "10.1038/s41598-026-62522-2"
 
 ---
